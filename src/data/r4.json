@@ -1,0 +1,252 @@
+[
+  {
+    "id": "kitchen-before",
+    "path": "assets/weekend-deep-clean/kitchen-before.webp",
+    "group": "Kitchen and floors",
+    "role": "comparison",
+    "stage": "before",
+    "alt": "Oak-cabinet kitchen with dark wood floor before cleaning",
+    "width": 1536,
+    "height": 1152
+  },
+  {
+    "id": "kitchen-after",
+    "path": "assets/weekend-deep-clean/kitchen-after.webp",
+    "group": "Kitchen and floors",
+    "role": "comparison",
+    "stage": "after",
+    "alt": "Oak-cabinet kitchen and adjoining dining area with finished dark floors",
+    "width": 1536,
+    "height": 1152
+  },
+  {
+    "id": "bathroom-before",
+    "path": "assets/weekend-deep-clean/bathroom-before.webp",
+    "group": "Bathroom refresh",
+    "role": "comparison",
+    "stage": "before",
+    "alt": "Blue half bathroom before cleaning, with toilet, pedestal sink and wood-tone floor",
+    "width": 1536,
+    "height": 1152
+  },
+  {
+    "id": "bathroom-after",
+    "path": "assets/weekend-deep-clean/bathroom-after.webp",
+    "group": "Bathroom refresh",
+    "role": "comparison",
+    "stage": "after",
+    "alt": "Blue half bathroom after cleaning, including pedestal sink, toilet and floor",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "sitting-room-before",
+    "path": "assets/weekend-deep-clean/sitting-room-before.webp",
+    "group": "Sitting room and floors",
+    "role": "comparison",
+    "stage": "before",
+    "alt": "Sitting room with sofa and wood floor before cleaning",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "sitting-room-after",
+    "path": "assets/weekend-deep-clean/sitting-room-after.webp",
+    "group": "Sitting room and floors",
+    "role": "comparison",
+    "stage": "after",
+    "alt": "Sitting room with sofa and finished wood floor",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "shelving-before",
+    "path": "assets/weekend-deep-clean/shelving-before.webp",
+    "group": "Shelving and detail work",
+    "role": "comparison",
+    "stage": "before",
+    "alt": "Freestanding shelving unit and adjacent floor before cleaning",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "shelving-after",
+    "path": "assets/weekend-deep-clean/shelving-after.webp",
+    "group": "Shelving and detail work",
+    "role": "comparison",
+    "stage": "after",
+    "alt": "Freestanding shelving unit and adjacent floor after cleaning",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "living-room-before",
+    "path": "assets/weekend-deep-clean/living-room-before.webp",
+    "group": "Living room refresh",
+    "role": "comparison",
+    "stage": "before",
+    "alt": "Carpeted living room with sofas, built-in shelves and fireplace before cleaning",
+    "width": 1536,
+    "height": 1152
+  },
+  {
+    "id": "living-room-after",
+    "path": "assets/weekend-deep-clean/living-room-after.webp",
+    "group": "Living room refresh",
+    "role": "comparison",
+    "stage": "after",
+    "alt": "Carpeted living room with sofas, built-in shelves and fireplace after cleaning",
+    "width": 1536,
+    "height": 1152
+  },
+  {
+    "id": "refrigerator-before",
+    "path": "assets/weekend-deep-clean/refrigerator-before.webp",
+    "group": "Stainless-steel exterior",
+    "role": "comparison",
+    "stage": "before",
+    "alt": "Stainless-steel refrigerator exterior before cleaning",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "refrigerator-after",
+    "path": "assets/weekend-deep-clean/refrigerator-after.webp",
+    "group": "Stainless-steel exterior",
+    "role": "comparison",
+    "stage": "after",
+    "alt": "Stainless-steel refrigerator exterior after cleaning",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "column-trim-before",
+    "path": "assets/weekend-deep-clean/column-trim-before.webp",
+    "group": "Column and trim buildup",
+    "role": "detail",
+    "stage": "before",
+    "alt": "Visible buildup around the base of a column and adjacent trim",
+    "width": 1536,
+    "height": 1152
+  },
+  {
+    "id": "baseboards-before",
+    "path": "assets/weekend-deep-clean/baseboards-before.webp",
+    "group": "Baseboard buildup",
+    "role": "detail",
+    "stage": "before",
+    "alt": "Visible buildup on baseboards at a wall corner",
+    "width": 1536,
+    "height": 1152
+  },
+  {
+    "id": "bathroom-detail-before",
+    "path": "assets/weekend-deep-clean/bathroom-detail-before.webp",
+    "group": "Bathroom detail",
+    "role": "detail",
+    "stage": "before",
+    "alt": "Close view of buildup around toilet and baseboards",
+    "width": 1536,
+    "height": 1152
+  },
+  {
+    "id": "vent-before",
+    "path": "assets/weekend-deep-clean/vent-before.webp",
+    "group": "Vent and trim",
+    "role": "detail",
+    "stage": "before",
+    "alt": "Visible dust and buildup on a wall vent and surrounding trim",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "drawer-before",
+    "path": "assets/weekend-deep-clean/drawer-before.webp",
+    "group": "Interior detail",
+    "role": "detail",
+    "stage": "before",
+    "alt": "Close-up of residue on an interior drawer surface",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "shelf-dust-during",
+    "path": "assets/weekend-deep-clean/shelf-dust-during.webp",
+    "group": "Dust removal",
+    "role": "detail",
+    "stage": "during",
+    "alt": "Close-up of accumulated dust on a surface during the clean",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "stair-finished",
+    "path": "assets/weekend-deep-clean/stair-finished.webp",
+    "group": "Finished stair detail",
+    "role": "detail",
+    "stage": "finished",
+    "alt": "Finished staircase rail and adjacent floor",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "hallway-finished",
+    "path": "assets/weekend-deep-clean/hallway-finished.webp",
+    "group": "Finished hallway",
+    "role": "detail",
+    "stage": "finished",
+    "alt": "Finished hallway floor with a view toward a dining space",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "trim-finished",
+    "path": "assets/weekend-deep-clean/trim-finished.webp",
+    "group": "Finished trim detail",
+    "role": "detail",
+    "stage": "finished",
+    "alt": "Finished wall trim along a dark wood hallway floor",
+    "width": 1152,
+    "height": 1536
+  },
+  {
+    "id": "liz-herber",
+    "path": "assets/team/liz-herber.webp",
+    "group": null,
+    "role": "team portrait",
+    "stage": null,
+    "alt": "Liz Herber, Founder & Owner, in navy work shirt",
+    "width": 768,
+    "height": 1024
+  },
+  {
+    "id": "amy-hughes",
+    "path": "assets/team/amy-hughes.webp",
+    "group": null,
+    "role": "team portrait",
+    "stage": null,
+    "alt": "Amy Hughes, Cleaning Specialist, in navy work shirt",
+    "width": 768,
+    "height": 1024
+  },
+  {
+    "id": "airbnb-bedroom",
+    "path": "assets/illustrations/airbnb-bedroom.webp",
+    "group": null,
+    "role": "service hero",
+    "stage": null,
+    "alt": "Illustrative guest-ready bedroom with fresh white linens and folded towels",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "id": "commercial-reception",
+    "path": "assets/illustrations/commercial-reception.webp",
+    "group": null,
+    "role": "service hero",
+    "stage": null,
+    "alt": "Illustrative small office reception area with tidy seating and light wood desk",
+    "width": 1536,
+    "height": 1024
+  }
+]

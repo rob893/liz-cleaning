@@ -1,0 +1,14 @@
+---
+import Review from '../../layouts/Review.astro';
+import {services} from '../../data/services';
+---
+<Review title="Services" closing="Not sure which service fits?" message="Tell us about your space and we’ll help you choose.">
+<section class="band block"><div class="wrap"><h1>Which clean fits?</h1><p>Choose the type of cleaning that best matches your space and what you need.</p></div></section>
+<div class="wrap guide block">
+{['Home cleaning','For rentals and businesses'].map((group,i)=><section>
+<h2>{group}</h2>
+{(i?services.slice(3):services.slice(0,3)).map(s=><article>
+<h3>{s.name}</h3><p>{s.description}</p><p><strong>Best for</strong> · {s.best}</p>
+<a href={s.href} aria-label={"Explore "+s.name}>Explore service →</a></article>)}
+</section>)}
+</div></Review>

@@ -1,0 +1,16 @@
+---
+import {services} from '../data/services';
+import assets from '../data/r4.json';
+const service=services.find(s=>s.href===Astro.url.pathname)!;
+const {action='Request a Quote'}=Astro.props;
+const illustration=assets.find(a=>a.role==='service hero' && service.slug.split('-')[0]===a.id.split('-')[0]);
+---
+<section class:list={['service-hero',service.slug,{illustrated:illustration}]}>
+<div class="wrap">
+<a href="/services/">Services</a> / {service.name}
+<h1>{service.name}</h1>
+<p>{service.description}</p>
+<a class="btn" href={'/contact/?service='+service.slug}>{action}</a>
+</div>
+{illustration && <figure><img src={'/'+illustration.path} width={illustration.width} height={illustration.height} alt={illustration.alt} fetchpriority="high"/><figcaption>Illustrative image</figcaption></figure>}
+</section>

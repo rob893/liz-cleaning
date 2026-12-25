@@ -1,0 +1,16 @@
+---
+import gallery from '../data/gallery.json';
+import assets from '../data/r4.json';
+interface Props { id: string; label?: string }
+const {id,label} = Astro.props;
+const photo = assets.find(a=>a.id===id) ?? gallery.assets.find(a=>a.id===id);
+if (!photo) throw new Error('Unknown photo '+id);
+const src = '/'+('path' in photo ? photo.path : photo.web_path);
+---
+<figure class="client">
+  {label && <figcaption>{label}</figcaption>}
+  <a href={src} aria-label={'View larger: '+(label?label+' — ':'')+photo.alt}>
+    <img src={src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+    <span>View larger ↗</span>
+  </a>
+</figure>

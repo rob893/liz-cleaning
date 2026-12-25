@@ -1,0 +1,19 @@
+---
+import assets from '../data/r4.json';
+const {compact=false}=Astro.props;
+const team=[
+  {id:'liz-herber',name:'Liz Herber',role:'Founder & Owner',bio:"I'm Liz, founder and owner of The Tidy Gals. I believe a great clean starts with listening to what matters to you. Whether it's everyday upkeep or a more detailed reset, I want us to agree on what needs attention so your space feels cared for."},
+  {id:'amy-hughes',name:'Amy Hughes',role:'Cleaning Specialist',bio:"I'm Amy. I work with Liz on cleaning homes and paying attention to the details that can get overlooked. My goal is to help leave the spaces we clean feeling fresh and cared for, with your priorities in mind."}
+];
+---
+<div class:list={['team',{compact}]}>
+  {team.map(person=>{
+    const image=assets.find(a=>a.id===person.id)!;
+    return <div>
+      <img src={'/'+image.path} width={image.width} height={image.height} alt={image.alt} loading={compact?'lazy':'eager'}/>
+      {compact?<strong>{person.name}</strong>:<h2>{person.name}</h2>}
+      <div class="role">{person.role}</div>
+      {!compact && <p>{person.bio}</p>}
+    </div>
+  })}
+</div>

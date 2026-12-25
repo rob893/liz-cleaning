@@ -1,0 +1,19 @@
+---
+import Review from '../../layouts/Review.astro';
+import Project from '../../components/Project.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+---
+<Review title="Deep cleaning" closing="Let’s give your space a fresh start.">
+<ServiceHero/>
+<nav class="wrap jumps" aria-label="On this page"><a href="#overview">Overview</a><a href="#included">What’s included</a><a href="#faq">Add-ons &amp; questions</a></nav>
+<section class="band block" id="overview"><div class="wrap split"><h2>Time for a reset?</h2><div><p>If buildup around the faucets or dust along the baseboards needs extra time, a deeper clean may help. For everyday upkeep, regular cleaning may be enough.</p><a href="/services/">Compare services →</a></div></div></section>
+<section class="wrap block" id="included"><h2>What’s included</h2>
+<div class="cols"><div><h3>Kitchen</h3>Extra attention to buildup on counters, around sinks and on appliance surfaces, plus cabinet exteriors where agreed.</div>
+<div><h3>Bathrooms</h3>Clean sinks, toilets and shower surrounds, taking extra time around fixtures and along edges.</div>
+<div><h3>Living spaces</h3>Dust surfaces, detail trim and baseboards in high-use spaces, vacuum and mop floors.</div></div>
+<div id="faq"><h2>Add-ons &amp; questions</h2>
+<details><summary>Can you clean inside the oven or refrigerator?</summary><p>Ask when requesting your quote. We’ll discuss appliance interiors, inside cabinets, blinds and windows separately.</p><a href="/our-work/#fridge">See the refrigerator comparison →</a></details>
+<details><summary>How much time should I allow?</summary><p>Timing depends on the size and condition of your space and the work we agree on. We’ll discuss it before you book.</p></details>
+<details><summary>What should I do before you arrive?</summary><p>Let us know which areas need the most attention, how to access your home and what you’d like left untouched.</p></details></div></section>
+<section class="proof block"><div class="wrap"><h2>Beyond the Surface</h2></div><Project mode="deep"/></section>
+</Review>

@@ -1,0 +1,200 @@
+{
+  "services": {
+    "regular": [
+      "finished-bright-kitchen",
+      "finished-bedroom",
+      "finished-living-dining"
+    ],
+    "deep": [
+      "pet-hair-dining-after",
+      "shower-after",
+      "shower-floor-after",
+      "stainless-dishwasher-after"
+    ],
+    "move_in_out": [
+      "vacant-living-room",
+      "vacant-carpeted-bedroom",
+      "vacant-galley-kitchen",
+      "refrigerator-interior-after"
+    ],
+    "airbnb": [],
+    "commercial": []
+  },
+  "assets": [
+    {
+      "id": "pet-hair-dining-before",
+      "stage": "before",
+      "web_path": "photos/pet-hair-dining-before-web.webp",
+      "width": 1440,
+      "height": 960,
+      "alt": "Pet hair on dining chair upholstery and rug before cleaning"
+    },
+    {
+      "id": "pet-hair-dining-after",
+      "stage": "after",
+      "web_path": "photos/pet-hair-dining-after-web.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Dining table, cleaned upholstered chairs and rug after cleaning"
+    },
+    {
+      "id": "shower-before",
+      "stage": "before",
+      "web_path": "photos/shower-before-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Glass shower door and penny-tile floor before cleaning"
+    },
+    {
+      "id": "shower-after",
+      "stage": "after",
+      "web_path": "photos/shower-after-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Glass shower enclosure and tiled floor after cleaning"
+    },
+    {
+      "id": "shower-floor-after",
+      "stage": "after detail",
+      "web_path": "photos/shower-floor-after-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Clean penny-tile shower floor viewed from above"
+    },
+    {
+      "id": "refrigerator-interior-before",
+      "stage": "before",
+      "web_path": "photos/refrigerator-interior-before-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Empty refrigerator shelves and door bins with visible residue before cleaning"
+    },
+    {
+      "id": "refrigerator-interior-after",
+      "stage": "after",
+      "web_path": "photos/refrigerator-interior-after-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Clean empty refrigerator and freezer shelves, drawers and door bins"
+    },
+    {
+      "id": "stainless-dishwasher-before",
+      "stage": "before",
+      "web_path": "photos/stainless-dishwasher-before-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Stainless-steel dishwasher front with visible spots and drip marks"
+    },
+    {
+      "id": "stainless-dishwasher-after",
+      "stage": "after",
+      "web_path": "photos/stainless-dishwasher-after-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Clean stainless-steel dishwasher front after exterior cleaning"
+    },
+    {
+      "id": "finished-bright-kitchen",
+      "stage": "finished",
+      "web_path": "photos/finished-bright-kitchen-web.webp",
+      "width": 1440,
+      "height": 960,
+      "alt": "Bright kitchen with pale wood cabinets, white island and brass pendant lights"
+    },
+    {
+      "id": "finished-bedroom",
+      "stage": "finished",
+      "web_path": "photos/finished-bedroom-web.webp",
+      "width": 1440,
+      "height": 960,
+      "alt": "Tidy bedroom with made bed, neutral bedding and natural light"
+    },
+    {
+      "id": "finished-living-dining",
+      "stage": "finished",
+      "web_path": "photos/finished-living-dining-web.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Tidy furnished living room and dining area with clean wood-tone floor"
+    },
+    {
+      "id": "vacant-living-room",
+      "stage": "finished",
+      "web_path": "photos/vacant-living-room-web.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Empty living room with clean wood-look floor, windows and balcony doors"
+    },
+    {
+      "id": "vacant-carpeted-bedroom",
+      "stage": "finished",
+      "web_path": "photos/vacant-carpeted-bedroom-web.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Empty carpeted bedroom with visible vacuum lines"
+    },
+    {
+      "id": "vacant-galley-kitchen",
+      "stage": "finished",
+      "web_path": "photos/vacant-galley-kitchen-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Empty galley kitchen with dark cabinets and clean wood-look floor"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "dining",
+      "title": "Pet hair, tackled.",
+      "category": "Pet hair & upholstery",
+      "placement": [
+        "Home featured proof",
+        "Our Work",
+        "Deep Cleaning"
+      ],
+      "before": "pet-hair-dining-before",
+      "after": "pet-hair-dining-after",
+      "description": "Dining seating and surrounding floor, before and after cleaning."
+    },
+    {
+      "id": "shower",
+      "title": "A clearer shower.",
+      "category": "Bathroom detail",
+      "placement": [
+        "Home featured proof",
+        "Our Work",
+        "Deep Cleaning"
+      ],
+      "before": "shower-before",
+      "after": "shower-after",
+      "detail": "shower-floor-after",
+      "description": "The tiled shower enclosure and floor, shown before and after from different camera angles."
+    },
+    {
+      "id": "fridge",
+      "title": "Inside the refrigerator.",
+      "category": "Appliance detail",
+      "placement": [
+        "Our Work",
+        "Move-In / Move-Out Cleaning",
+        "Deep Cleaning add-ons"
+      ],
+      "before": "refrigerator-interior-before",
+      "after": "refrigerator-interior-after",
+      "description": "Refrigerator shelves, drawers and door bins before and after interior cleaning."
+    },
+    {
+      "id": "dishwasher",
+      "title": "The details make the difference.",
+      "category": "Appliance exterior",
+      "placement": [
+        "Our Work",
+        "Deep Cleaning",
+        "Kitchen cleaning details"
+      ],
+      "before": "stainless-dishwasher-before",
+      "after": "stainless-dishwasher-after",
+      "description": "The stainless-steel dishwasher exterior before and after cleaning."
+    }
+  ]
+}

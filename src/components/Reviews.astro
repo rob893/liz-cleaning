@@ -1,0 +1,16 @@
+---
+import {reviews, listing} from '../data/reviews';
+---
+<section class="wrap block reviews" id="testimonials">
+<h2>What our clients say</h2>
+{[reviews.slice(0,3),reviews.slice(3)].map((group,index)=>{
+ const Group=index?'details':'div';
+ return group.length>0 && <Group>
+   {index===1 && <summary>See more reviews</summary>}
+   <div class="cols">{group.map(r=><blockquote>
+     <p>“{r.text}”</p><cite>{r.author} · {r.rating}/5 on Google{r.excerpt?' · Excerpt':''}</cite>
+   </blockquote>)}</div>
+ </Group>
+})}
+<a href={listing}>Read all reviews on Google ↗</a>
+</section>

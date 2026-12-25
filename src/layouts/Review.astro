@@ -1,0 +1,75 @@
+---
+import '../styles/review.css';
+import '../styles/photos.css';
+import '../styles/r4.css';
+import '../styles/r5.css';
+import {pages,indexable} from '../data/seo';
+import {services,area,email,phone} from '../data/services';
+const {title,closing,message,action='Request a Quote'}=Astro.props;
+const path=Astro.url.pathname;
+const [heading,description]=pages[path]??[title,area];
+const pageTitle=heading+' | The Tidy Gals';
+const canonical=new URL(path,Astro.site);
+const org={'@context':'https://schema.org','@type':'Organization',name:'The Tidy Gals Cleaning',url:Astro.site?.href,telephone:'+17703807040',email,areaServed:['Woodstock, GA','Holly Springs, GA','Canton, GA'],logo:new URL('/assets/brand/tidy-gals-logo-light.png',Astro.site).href};
+const home=path==='/';
+const service=services.find(s=>s.href===path);
+const quote=service?'/contact/?service='+service.slug:'/contact/';
+const links=[{href:'/services/',name:'Services'},{href:'/our-work/',name:'Our Work'},{href:'/meet-us/',name:'Meet Us'}];
+const current=(href:string)=>path===href?'page':path.startsWith(href)?'location':undefined;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content={indexable?'index,follow':'noindex,nofollow'}/>
+<meta name="description" content={description}/>
+<link rel="canonical" href={canonical}/>
+<meta property="og:title" content={pageTitle}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={canonical}/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content={new URL('/assets/hero/approved-clean-home-hero.png',Astro.site)}/>
+<meta property="og:image:alt" content="Sunlit kitchen and living area"/>
+{home && <link rel="preload" as="image" href="/assets/hero/approved-clean-home-hero.png" fetchpriority="high"/>}
+<script type="application/ld+json" is:inline set:html={JSON.stringify(org)}></script>
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="128x128" href="/assets/brand/tidy-gals-favicon.png"/>
+<title>{pageTitle}</title>
+</head>
+<body class:list={{front:home}}>
+<header>
+  <a href="/" aria-label="The Tidy Gals — Home"><img class="logo" src={'/assets/brand/tidy-gals-logo-'+(home?'dark':'light')+'.png'} width="840" height="215" alt="The Tidy Gals"/></a>
+  <nav aria-label="Main">{links.map(l=><a href={l.href} aria-current={current(l.href)}>{l.name}</a>)}</nav>
+  <a class="btn" href={quote} aria-current={current('/contact/')}>Request a Quote</a>
+  <button aria-controls="menu" aria-expanded="false">Menu</button>
+</header>
+<dialog id="menu" aria-label="Site menu">
+  <div class="bar"><a href="/" aria-label="The Tidy Gals — Home"><img class="logo" src="/assets/brand/tidy-gals-logo-light.png" width="840" height="215" alt="The Tidy Gals"/></a><button autofocus>Close ×</button></div>
+  <a class="btn" href={quote}>Request a Quote</a>
+  <nav aria-label="Mobile">{[links[0],...services,...links.slice(1)].map(l=><a href={l.href} aria-current={current(l.href)}>{l.name}</a>)}</nav>
+</dialog>
+<main><slot/>
+{closing && <section class="closing"><div class="wrap"><div><h2>{closing}</h2>{message && <p>{message}</p>}</div><a class="btn" href={quote}>{action}</a></div></section>}
+</main>
+<footer><div class="wrap">
+  <div><a href="/" aria-label="The Tidy Gals — Home"><img class="logo" src="/assets/brand/tidy-gals-logo-dark.png" width="840" height="215" alt="The Tidy Gals"/></a>
+    <p>Let us handle your <span>dirty work.</span></p><div>{area}</div></div>
+  <details open><summary>Services</summary>{services.map(s=><a href={s.href}>{s.name}</a>)}</details>
+  <div><h2>About</h2><a href="/meet-us/">Meet Us</a><a href="/our-work/">Our Work</a></div>
+  <div class="direct" id="contact"><h2>Contact</h2><a href={quote}>Request a Quote</a><a href="tel:+17703807040">{phone}</a><a href={'mailto:'+email}>{email}</a></div>
+</div></footer>
+<script>
+const compact=matchMedia('(max-width:700px)');
+const serviceList=document.querySelector<HTMLDetailsElement>('footer details')!;
+function fitFooter(){serviceList.open=!compact.matches}
+fitFooter();compact.addEventListener('change',fitFooter);
+const dialog=document.querySelector('dialog')!;
+const opener=document.querySelector<HTMLButtonElement>('header button')!;
+opener.onclick=()=>{dialog.showModal();opener.setAttribute('aria-expanded','true')};
+dialog.querySelector('button')!.onclick=()=>dialog.close();
+dialog.onclose=()=>{opener.setAttribute('aria-expanded','false');opener.focus()};
+dialog.querySelectorAll('a').forEach(a=>a.onclick=()=>dialog.close());
+matchMedia('(min-width:961px)').onchange=e=>{if(e.matches)dialog.close()};
+</script>
+</body></html>

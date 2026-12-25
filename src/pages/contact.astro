@@ -1,0 +1,88 @@
+---
+import Review from '../layouts/Review.astro';
+import {services,area,email,phone} from '../data/services';
+const formId=(import.meta.env.PUBLIC_FORMSPREE_ID ?? 'xvkrdggb').trim();
+const endpoint=formId && /^[a-z0-9]{6,32}$/.test(formId)?'https://formspree.io/f/'+formId:'';
+const extras=['Refrigerator interior','Oven interior','Cabinet interiors','Blinds or windows','Extra trim or baseboard attention','Linen changes (fresh sheets supplied)','Other requests'];
+---
+<Review title="Request a quote">
+<div class="wrap block contact">
+<h1>Request a quote</h1>
+<p>Tell us about your space so we can put together a quote. A request doesn’t reserve an appointment.</p>
+<div class="quote-layout">
+<aside class="band"><h2>Get in touch</h2><a href="tel:+17703807040">{phone}</a><a href={'mailto:'+email}>{email}</a><h3>Service area</h3>{area}</aside>
+<form method="post" action={endpoint || undefined} data-endpoint={endpoint} aria-label="Request a quote">
+{!endpoint && <p class="notice">Design preview — submissions are not connected. Use sample details only.</p>}
+<input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off" aria-label="Leave blank"/>
+<p>Fields marked * are required. All others are optional.</p>
+<fieldset><legend>Your cleaning needs</legend>
+<label class="full">Type of cleaning *<select name="service" required id="service"><option value="">Select a service</option>{services.map(s=><option value={s.slug}>{s.name}</option>)}<option value="unsure">Not sure — help me choose</option></select></label>
+<label>ZIP code *<input name="ZIP" required inputmode="numeric" autocomplete="postal-code" pattern={String.raw`[0-9]{5}`} maxlength="5" title="Enter a five-digit ZIP code"/></label>
+<label>Desired timing or frequency<input name="Timing"/></label>
+</fieldset>
+<fieldset id="property"><legend>Your property</legend>
+<label data-for="home">Bedrooms<input name="Bedrooms" inputmode="numeric"/></label>
+<label data-for="home">Bathrooms<input name="Bathrooms" inputmode="decimal"/></label>
+<label data-for="rental" hidden>Guest capacity<input name="Guest capacity" inputmode="numeric"/></label>
+<label data-for="rental" hidden>Turnover timing<input name="Turnover timing"/></label>
+<label data-for="office" hidden>Business type<input name="Business type"/></label>
+<label data-for="office" hidden>Restrooms<input name="Restrooms" inputmode="numeric"/></label>
+<label data-for="office" hidden>Desired frequency<input name="Desired frequency"/></label>
+<label>Approximate square footage<input name="Square footage" placeholder="Size or Not sure"/></label>
+<label>Condition<select name="Condition"><option value="">Select condition</option>{['Well maintained','Some buildup','Significant buildup','Not sure'].map(c=><option>{c}</option>)}</select></label>
+<details class="full"><summary>Additional cleaning needs (optional)</summary>
+<p>We’ll confirm scope and price separately.</p>
+{extras.map(extra=><label class="check"><input name="Extras" value={extra} type="checkbox"/>{extra}</label>)}
+</details>
+<label class="full">Pets, priorities or access arrangements<textarea name="Notes" maxlength="2000" rows="3" aria-describedby="access"></textarea>
+<span id="access">Please leave out door codes, alarm codes and other sensitive details.</span></label>
+</fieldset>
+<fieldset><legend>Contact information</legend>
+<label>Name *<input name="name" required autocomplete="name" pattern={String.raw`.*\S.*`}/></label>
+<label>Preferred contact method *<select name="Preferred contact" required id="method"><option value="tel">Phone</option><option value="email">Email</option></select></label>
+<label>Phone <span id="telMark">*</span><input name="phone" required type="tel" autocomplete="tel" pattern={String.raw`(?:[+]?1[ .\-]?)?(?:\([0-9]{3}\)|[0-9]{3})[ .\-]?[0-9]{3}[ .\-]?[0-9]{4}`} title="Enter a ten-digit phone number"/></label>
+<label>Email <span id="emailMark"></span><input name="email" type="email" autocomplete="email"/></label>
+</fieldset>
+{endpoint && <p class="privacy">The Tidy Gals uses your details to respond to your request. Formspree processes and stores submissions for delivery. <a href="https://formspree.io/legal/privacy-policy/">Formspree privacy policy</a></p>}
+<button disabled type="submit" class="btn">Request my quote</button>
+<p class="feedback" role="status" tabindex="-1"></p>
+<noscript>Please call or email us directly. This form needs JavaScript.</noscript>
+</form>
+</div></div>
+<script>
+const form=document.querySelector('form')!;
+import {enableQuotes} from '../quote';
+const service=document.querySelector<HTMLSelectElement>('#service')!;
+const value=new URLSearchParams(location.search).get('service');
+if(value && Array.from(service.options).some(o=>o.value===value))service.value=value;
+function update(){
+ const group=service.value==='airbnb-cleaning'?'rental':service.value==='commercial-cleaning'?'office':'home';
+ form.querySelectorAll<HTMLLabelElement>('[data-for]').forEach(label=>{
+   const input=label.querySelector('input')!;
+   input.disabled=label.hidden=label.dataset.for!==group;
+   if(input.disabled)input.value='';
+ });
+}
+service.onchange=()=>{
+ form.querySelectorAll<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('#property input,#property select,#property textarea').forEach(el=>{
+   if(el instanceof HTMLInputElement && el.type==='checkbox')el.checked=false;
+   else el.value='';
+ });
+ update();
+};
+const method=document.querySelector<HTMLSelectElement>('#method')!;
+function syncContact(){
+ for(const type of ['tel','email']){
+   const input=form.querySelector<HTMLInputElement>('input[type="'+type+'"]')!;
+   input.required=method.value===type;
+   document.getElementById(type+'Mark')!.textContent=input.required?'*':'';
+ }
+}
+method.onchange=()=>{
+ form.querySelectorAll<HTMLInputElement>('input[type=tel],input[type=email]').forEach(input=>{if(input.type!==method.value)input.value=''});
+ syncContact();
+};
+syncContact();update();
+enableQuotes(form,service,method);
+</script>
+</Review>

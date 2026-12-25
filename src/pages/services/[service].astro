@@ -1,0 +1,47 @@
+---
+import Review from '../../layouts/Review.astro';
+import ClientPhoto from '../../components/ClientPhoto.astro';
+import Results from '../../components/Results.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import {services} from '../../data/services';
+import gallery from '../../data/gallery.json';
+export function getStaticPaths(){
+ return services.filter(s=>s.slug!=='deep-cleaning').map(s=>({params:{service:s.slug},props:{service:s}}));
+}
+const {service}=Astro.props;
+const regular=service.slug==='regular-cleaning';
+const moving=service.slug==='move-in-move-out-cleaning';
+const rental=service.slug==='airbnb-cleaning';
+const rooms=regular?gallery.services.regular.slice(2,3):gallery.services.move_in_out.slice(1,3);
+const action=rental?'Request an Airbnb cleaning quote':regular||moving?'Request a Quote':'Request a commercial cleaning quote';
+const closing=regular?'Find a cleaning routine that works for you.':moving?'Get your space ready for its next chapter.':rental?'Planning your next turnover?':'Let’s plan around your business.';
+---
+<Review title={service.name} closing={closing} action={action}>
+<ServiceHero action={action}/>
+{regular && <section class="wrap block split">
+<div><h2>Keeping up between visits.</h2><p>Regular cleaning helps keep the rooms you use most feeling fresh between appointments.</p></div>
+<div><h3>What’s included</h3><ul><li>Routine dusting and general surfaces</li><li>Kitchen counters, sinks and appliance exteriors</li><li>Bathroom sinks, toilets and bathing areas</li><li>Vacuuming and mopping</li></ul></div>
+</section>}
+{moving && <section class="wrap block split">
+<div><h2>Plan around moving day.</h2><p>Tell us when the property will be empty and what needs attention before the keys change hands.</p></div>
+<div><h3>What’s included</h3><p>For an empty home, we’ll agree on priorities for bathrooms, kitchen surfaces, floors and baseboards. Tell us about any areas that need extra attention.</p></div></section>}
+{(regular||moving) && <section class="band block"><div class="wrap split">
+<div><h2>Before we arrive</h2>
+{regular?<p>Tell us how often you’d like a visit, which rooms come first and any special instructions. For agreed linen changes, please leave fresh sheets out.</p>:<p>Share your access arrangements, property size and move date. Tell us if any rooms will still have furniture or boxes.</p>}
+<h3>Add-ons &amp; questions</h3>
+{regular?<p>Need more time for buildup or appliance interiors? Ask about those separately when we discuss your quote.</p>:<p>Refrigerator and oven interiors, inside cabinets and other extras are quoted separately. Let us know which you’d like included.</p>}
+<a href="/our-work/">See our work →</a></div>
+<div class:list={["rooms",{single:regular}]}>{rooms.map(id=><ClientPhoto id={id}/>)}</div></div></section>}
+{moving && <Results ids={['fridge']}/>}
+{rental && <>
+<section class="wrap block"><h2>Between stays.</h2><p>Tell us your checkout and check-in windows, linen setup and property checklist so we can agree on the turnover scope.</p>
+<div class="cols"><div><h3>Guest-ready spaces</h3>We’ll go through the kitchen, bathroom, living and sleeping areas on your checklist and agree on priorities.</div>
+<div><h3>Linens &amp; restocking</h3>Confirm who supplies fresh linens and consumables. Discuss laundry arrangements and restocking separately.</div>
+<div><h3>Scheduling &amp; communication</h3>We’ll review the turnover window, property access and any reporting you need before confirming availability.</div></div></section>
+<section class="band block"><div class="wrap split"><h2>What to share when requesting a quote</h2><div><ul><li>Property size, sleeping arrangements and guest capacity</li><li>Checkout and check-in times and access instructions</li><li>Your checklist, linen plan and supply locations</li></ul><a href="/our-work/">See our residential work →</a></div></div></section></>}
+{!regular&&!moving&&!rental && <>
+<section class="wrap block split"><div><h2>Your daily routine.</h2><p>Tell us about your shared spaces, working hours, restrooms and access so we can plan a scope that fits.</p></div>
+<div><h3>Spaces to discuss</h3><p>Which offices, common areas and restrooms need attention? Identify the floors and shared surfaces that see the most use.</p>
+<h3>Frequency &amp; access</h3><p>Before the first visit, we’ll agree on priorities, a schedule and how to enter the building. Flag any areas that should stay untouched.</p></div></section>
+<section class="band block"><div class="wrap split"><h2>Requesting a quote</h2><div><p>Share the type and approximate size of your business, restroom count, desired frequency and current condition. Tell us about special requirements so we can discuss them separately.</p><a href="/our-work/">See our residential work →</a></div></div></section></>}
+</Review>

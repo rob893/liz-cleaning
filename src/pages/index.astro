@@ -1,27 +1,27 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
-import Pricing from '../components/Pricing.astro';
-import Gallery from '../components/Gallery.astro';
-import Testimonials from '../components/Testimonials.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import {services} from '../data/services';
+import Review from '../layouts/Review.astro';
+import Project from '../components/Project.astro';
+import Reviews from '../components/Reviews.astro';
+import Team from '../components/Team.astro';
 ---
-
-<Layout
-  title="The Tidy Gal - Professional Cleaning in Cherokee County, GA | Woodstock, Canton, Holly Springs"
-  description="Reliable, detailed cleaning services for residential, commercial, and Airbnb properties in Cherokee County including Woodstock, Canton, and Holly Springs. Call or email for a free quote."
->
-  <Header />
-  <main>
-    <Hero />
-    <Services />
-    <Pricing />
-    <!-- <Gallery /> -->
-    <Testimonials />
-    <Contact />
-  </main>
-  <Footer />
-</Layout>
+<Review title="Home" closing="Ready for a cleaner space?" message="Tell us what you need, and we’ll put together a quote for your home or business.">
+<section class="hero"><div class="wrap"><small class="area">Woodstock, Holly Springs, Canton, <span>and surrounding areas</span></small>
+<h1>A cleaner home.<br/><span>More time for life.</span></h1>
+<p>Local cleaning for your home, business or vacation rental, with Liz and Amy.</p>
+<div class="actions"><a class="btn" href="/contact/">Request a Quote</a><a href="/#services">Explore services ↓</a></div></div></section>
+<section class="wrap block" id="pricing">
+<h2 id="services">Find the right cleaning service.</h2>
+<p>From everyday upkeep to a more thorough reset, find the service that fits your space.</p>
+<div class="choice"><div>
+{services.map(s=><a href={s.href}><strong>{s.name}</strong><span>{s.description}</span></a>)}
+<a class="compare" href="/services/">Compare all five services →</a></div>
+<div class="photo" role="img" aria-label="Finished kitchen with bright counters"></div></div>
+</section>
+<section class="proof block"><div class="wrap"><h2>Real homes. Real results.</h2><p>A deeper reset, from kitchen floors to the details.</p></div>
+<Project mode="home" /></section>
+<Reviews/>
+<section class="band block"><div class="wrap team-intro"><div><small>A clean home changes everything.</small><h2>Get to know Liz and Amy.</h2></div><Team compact/><div>
+<p>Inviting someone into your home is personal. Tell us what matters most, and we’ll agree on a plan before we start.</p>
+<a href="/meet-us/">Meet the team →</a></div></div></section>
+</Review>

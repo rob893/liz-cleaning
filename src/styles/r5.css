@@ -1,0 +1,31 @@
+.reviews blockquote{margin:0;max-width:60ch}
+.reviews cite{color:var(--ink);font-weight:600;font-style:normal}
+.reviews .cols{margin-bottom:28px}
+.reviews summary,.closer summary{color:var(--blue);padding:10px 0}
+.closer details[open] summary{margin-bottom:18px}
+.pairs h3 span{display:block;color:var(--blue);font-size:16px;letter-spacing:0;margin-bottom:8px}
+@media(min-width:961px){
+ .mixed{grid-template-columns:16fr 9fr}
+ .mixed .comparison{gap:10px}
+ .mixed .comparison img{aspect-ratio:auto;height:clamp(196px,19.8vw,290px)}
+ .case:not(:has(.mixed)) .pairs>section:nth-child(n+5) .comparison img{height:clamp(220px,22vw,330px)}
+ .proof .results .project{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:10px;align-content:start}
+ .proof .results .project h2,.proof .results .project p{margin:0}
+ .proof .results .project .comparison{align-self:start}
+ .proof .results .project details{grid-row:auto}
+}
+.privacy,.feedback{font-size:16px}
+.feedback:not(:empty){background:var(--ice);padding:16px;margin-top:16px}
+.feedback.error{background:#fff2ee;color:#832d1e}
+.feedback:empty{display:none}
+.contact .btn:disabled{cursor:not-allowed}
+#testimonials{scroll-margin-top:24px}
+
+form [hidden]{display:none!important}
+.reviews .cols{align-items:stretch}
+.reviews blockquote{display:flex;flex-direction:column;justify-content:space-between}
+.reviews cite{font-size:16px;font-style:normal}
+.reviews details .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reviews details p{margin:0 0 16px}
+.reviews .cols blockquote{border-top:2px solid var(--sky);padding-top:20px}
+@media(max-width:960px){.reviews details .cols{grid-template-columns:1fr}}
