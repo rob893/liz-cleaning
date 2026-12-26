@@ -1,0 +1,8 @@
+---
+import StoryImage from './StoryImage.astro';
+const {photo='kitchen-after',target='transformation',title='Beyond the surface.',action='See the full deep clean'}=Astro.props;
+---
+<a class="story-tile" href={'/our-work/#'+target}>
+  <StoryImage id={photo}/>
+  <span><strong>{title}</strong>{action}</span><i aria-hidden="true">↗</i>
+</a>

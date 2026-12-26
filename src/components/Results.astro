@@ -1,23 +1,8 @@
 ---
-import gallery from '../data/gallery.json';
-import ClientPhoto from './ClientPhoto.astro';
-interface Props { ids?: string[]; featured?: boolean }
-const {ids,featured=false}=Astro.props;
-const order=ids??['fridge','shower','dining','dishwasher'];
-const projects=order.map(id=>gallery.comparisons.find(p=>p.id===id)!);
+import Comparison from './Comparison.astro';
 ---
-<div class:list={["results","wrap",{featured}]}>
-  {projects.map(p=>(
-    <section id={p.id} class="project">
-      <small>{p.category}</small>
-      {featured ? <h3>{p.title}</h3> : <h2>{p.title}</h2>}
-      <p>{p.description}</p>
-      <div class:list={['comparison',{wide:p.id==='dining'}]}>
-        <ClientPhoto id={p.before} label="Before"/>
-        <ClientPhoto id={p.after} label="After"/>
-      </div>
-      {p.detail && !featured && <details><summary>See the finished shower floor</summary><ClientPhoto id={p.detail} label="After — floor detail" /></details>}
-    </section>
-  ))}
-  {Astro.url.pathname!=='/our-work/' && <a href="/our-work/">See more of our work →</a>}
-</div>
+<section class="wrap move-proof">
+  <div><h2>Inside the refrigerator.</h2><p>Refrigerator shelves, drawers and door bins before and after interior cleaning.</p>
+  <a class="story-link" href="/our-work/#detail-transformations">See more detail transformations</a></div>
+  <Comparison id="refrigerator-interior-before"/>
+</section>

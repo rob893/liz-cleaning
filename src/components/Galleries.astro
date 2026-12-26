@@ -1,0 +1,78 @@
+---
+import {pairs,photos} from '../data/stories.json';
+import Comparison from './Comparison.astro';
+import ClientPhoto from './ClientPhoto.astro';
+const collections=[
+ {id:'transformation',title:'Beyond the Surface: A Deep Cleaning Transformation',pairs:pairs.filter(p=>p.collection==='weekend')},
+ {id:'pet-hair',title:'Pet hair, tackled.',pairs:pairs.filter(p=>p.collection==='pet-hair')},
+ {id:'detail-transformations',title:'The difference is in the details',pairs:['refrigerator-interior','shower','dishwasher-exterior'].map(key=>pairs.find(p=>p.collection===key)!)},
+ {id:'finished-vacant-spaces',title:'Finished vacant spaces',photos:['vacant-galley-kitchen','vacant-carpeted-bedroom','vacant-living-room']},
+ {id:'finished-homes',title:'Finished homes',photos:['finished-living-dining']}
+];
+const anchors:Record<string,string>={'living-room-before':'living-room','shower-before':'shower','stainless-dishwasher-before':'appliance-exteriors','refrigerator-interior-before':'refrigerator-interior','pet-hair-dining-before':'dining'};
+const details=photos.filter(p=>p.public_path.includes('/weekend-deep-clean/')&&!pairs.some(pair=>pair.before===p.id||pair.after===p.id));
+---
+{collections.map(group=><section class="story-panel" id={group.id} aria-labelledby={group.id+'-heading'}>
+  <a class="return" href="#portfolio">Back to portfolio</a>
+  <h2 id={group.id+'-heading'}>{group.title}</h2>
+  {group.pairs && <p>Some before and after photographs have different camera angles. Select a photo to see it full size.</p>}
+  {group.pairs?.map(pair=><section class="story-pair" id={anchors[pair.before]}>
+    <h3 id={pair.collection==="dishwasher-exterior"?"dishwasher":undefined}>{pair.title}</h3>
+    <Comparison id={pair.before}/>
+    {pair.collection==='shower' && <details><summary>See the finished shower floor</summary><ClientPhoto id="shower-floor-after" label="After · Floor detail"/></details>}
+  </section>)}
+  {group.id==='transformation' && <details class="story-details"><summary>View all detail photos</summary>
+    <div>{details.map(d=><figure><ClientPhoto id={d.id} label={d.stage}/><figcaption>{d.id==='drawer-before'?'Drawer interior':d.subject.replace(/^Finished /,'')}</figcaption></figure>)}</div>
+  </details>}
+  {group.id==='detail-transformations' && <a class="story-link" href="#pet-hair">Pet hair on dining seating and rug</a>}
+  {group.photos && <><p>{group.photos.length>1?'Individual views of finished rooms.':'Living and dining space.'} Select a photo to see it full size.</p>
+    <div class="finished-views">{group.photos.map(id=><ClientPhoto id={id} label="Finished"/>)}</div></>}
+</section>)}
+<dialog class="story-dialog" aria-labelledby="story-title">
+  <div class="story-toolbar"><strong id="story-title">Our work</strong><button type="button">Close ×</button></div>
+</dialog>
+<script>
+const viewer=document.querySelector<HTMLDialogElement>('.story-dialog')!;
+const closeButton=viewer.querySelector('button')!;
+const marker=document.createComment('gallery');
+let current:HTMLElement|null=null;
+let source:HTMLElement|null=null;
+function openStory(id:string){
+ const target=document.getElementById(id);
+ const panel=target?.closest<HTMLElement>('.story-panel');
+ if(!panel || !target)return false;
+ if(current)marker.replaceWith(current);
+ panel.before(marker);
+ current=panel;
+ viewer.append(panel);
+ viewer.setAttribute('aria-labelledby',panel.id+'-heading');
+ if(!viewer.open)viewer.showModal();
+ closeButton.focus({preventScroll:true});
+ viewer.scrollTop=0;
+ if(target!==panel)viewer.scrollTop=target.getBoundingClientRect().top-viewer.getBoundingClientRect().top-78;
+ return true;
+}
+if(typeof viewer.showModal==='function'){
+ document.body.classList.add('enhanced-stories');
+ document.addEventListener('click',event=>{
+  if(event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button!==0)return;
+  const link=(event.target as Element).closest('a');
+  if(!link || link.origin!==location.origin || link.pathname!==location.pathname || !link.hash)return;
+  if(!document.getElementById(link.hash.slice(1))?.closest('.story-panel'))return;
+  event.preventDefault();
+  if(!viewer.open)source=link;
+  openStory(link.hash.slice(1));
+ });
+ closeButton.onclick=()=>viewer.close();
+ viewer.onclose=()=>{
+   if(current)marker.replaceWith(current);
+   current=null;
+   if(document.getElementById(location.hash.slice(1))?.closest('.story-panel'))history.replaceState(null,'',location.pathname+location.search);
+   (source??document.querySelector<HTMLElement>('.mosaic a'))?.focus();
+   source=null;
+ };
+ const follow=()=>openStory(location.hash.slice(1));
+ window.addEventListener('hashchange',follow);
+ follow();
+}
+</script>

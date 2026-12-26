@@ -1,0 +1,372 @@
+{
+  "pairs": [
+    {
+      "title": "Kitchen and floors",
+      "before": "kitchen-before",
+      "after": "kitchen-after",
+      "collection": "weekend"
+    },
+    {
+      "title": "Bathroom refresh",
+      "before": "bathroom-before",
+      "after": "bathroom-after",
+      "collection": "weekend"
+    },
+    {
+      "title": "Sitting room and floors",
+      "before": "sitting-room-before",
+      "after": "sitting-room-after",
+      "collection": "weekend"
+    },
+    {
+      "title": "Shelving and detail work",
+      "before": "shelving-before",
+      "after": "shelving-after",
+      "collection": "weekend"
+    },
+    {
+      "title": "Living room refresh",
+      "before": "living-room-before",
+      "after": "living-room-after",
+      "collection": "weekend"
+    },
+    {
+      "title": "Stainless-steel refrigerator exterior",
+      "before": "refrigerator-before",
+      "after": "refrigerator-after",
+      "collection": "weekend"
+    },
+    {
+      "title": "Pet hair on dining seating and rug",
+      "before": "pet-hair-dining-before",
+      "after": "pet-hair-dining-after",
+      "collection": "pet-hair"
+    },
+    {
+      "title": "Shower glass and tile",
+      "before": "shower-before",
+      "after": "shower-after",
+      "collection": "shower"
+    },
+    {
+      "title": "Inside the refrigerator",
+      "before": "refrigerator-interior-before",
+      "after": "refrigerator-interior-after",
+      "collection": "refrigerator-interior"
+    },
+    {
+      "title": "Stainless-steel dishwasher exterior",
+      "before": "stainless-dishwasher-before",
+      "after": "stainless-dishwasher-after",
+      "collection": "dishwasher-exterior"
+    }
+  ],
+  "photos": [
+    {
+      "id": "kitchen-before",
+      "public_path": "/assets/weekend-deep-clean/kitchen-before.webp",
+      "width": 1536,
+      "height": 1152,
+      "alt": "Oak-cabinet kitchen with dark wood floor before cleaning",
+      "stage": "before",
+      "subject": "Kitchen and floors"
+    },
+    {
+      "id": "kitchen-after",
+      "public_path": "/assets/weekend-deep-clean/kitchen-after.webp",
+      "width": 1536,
+      "height": 1152,
+      "alt": "Oak-cabinet kitchen and adjoining dining area with finished dark floors",
+      "stage": "after",
+      "subject": "Kitchen and floors"
+    },
+    {
+      "id": "bathroom-before",
+      "public_path": "/assets/weekend-deep-clean/bathroom-before.webp",
+      "width": 1536,
+      "height": 1152,
+      "alt": "Blue half bathroom before cleaning, with toilet, pedestal sink and wood-tone floor",
+      "stage": "before",
+      "subject": "Bathroom refresh"
+    },
+    {
+      "id": "bathroom-after",
+      "public_path": "/assets/weekend-deep-clean/bathroom-after.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Blue half bathroom after cleaning, including pedestal sink, toilet and floor",
+      "stage": "after",
+      "subject": "Bathroom refresh"
+    },
+    {
+      "id": "sitting-room-before",
+      "public_path": "/assets/weekend-deep-clean/sitting-room-before.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Sitting room with sofa and wood floor before cleaning",
+      "stage": "before",
+      "subject": "Sitting room and floors"
+    },
+    {
+      "id": "sitting-room-after",
+      "public_path": "/assets/weekend-deep-clean/sitting-room-after.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Sitting room with sofa and finished wood floor",
+      "stage": "after",
+      "subject": "Sitting room and floors"
+    },
+    {
+      "id": "shelving-before",
+      "public_path": "/assets/weekend-deep-clean/shelving-before.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Freestanding shelving unit and adjacent floor before cleaning",
+      "stage": "before",
+      "subject": "Shelving and detail work"
+    },
+    {
+      "id": "shelving-after",
+      "public_path": "/assets/weekend-deep-clean/shelving-after.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Freestanding shelving unit and adjacent floor after cleaning",
+      "stage": "after",
+      "subject": "Shelving and detail work"
+    },
+    {
+      "id": "living-room-before",
+      "public_path": "/assets/weekend-deep-clean/living-room-before.webp",
+      "width": 1536,
+      "height": 1152,
+      "alt": "Carpeted living room with sofas, built-in shelves and fireplace before cleaning",
+      "stage": "before",
+      "subject": "Living room refresh"
+    },
+    {
+      "id": "living-room-after",
+      "public_path": "/assets/weekend-deep-clean/living-room-after.webp",
+      "width": 1536,
+      "height": 1152,
+      "alt": "Carpeted living room with sofas, built-in shelves and fireplace after cleaning",
+      "stage": "after",
+      "subject": "Living room refresh"
+    },
+    {
+      "id": "refrigerator-before",
+      "public_path": "/assets/weekend-deep-clean/refrigerator-before.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Stainless-steel refrigerator exterior before cleaning",
+      "stage": "before",
+      "subject": "Stainless-steel exterior"
+    },
+    {
+      "id": "refrigerator-after",
+      "public_path": "/assets/weekend-deep-clean/refrigerator-after.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Stainless-steel refrigerator exterior after cleaning",
+      "stage": "after",
+      "subject": "Stainless-steel exterior"
+    },
+    {
+      "id": "column-trim-before",
+      "public_path": "/assets/weekend-deep-clean/column-trim-before.webp",
+      "width": 1536,
+      "height": 1152,
+      "alt": "Visible buildup around the base of a column and adjacent trim",
+      "stage": "before",
+      "subject": "Column and trim buildup"
+    },
+    {
+      "id": "baseboards-before",
+      "public_path": "/assets/weekend-deep-clean/baseboards-before.webp",
+      "width": 1536,
+      "height": 1152,
+      "alt": "Visible buildup on baseboards at a wall corner",
+      "stage": "before",
+      "subject": "Baseboard buildup"
+    },
+    {
+      "id": "bathroom-detail-before",
+      "public_path": "/assets/weekend-deep-clean/bathroom-detail-before.webp",
+      "width": 1536,
+      "height": 1152,
+      "alt": "Close view of buildup around toilet and baseboards",
+      "stage": "before",
+      "subject": "Bathroom detail"
+    },
+    {
+      "id": "vent-before",
+      "public_path": "/assets/weekend-deep-clean/vent-before.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Visible dust and buildup on a wall vent and surrounding trim",
+      "stage": "before",
+      "subject": "Vent and trim"
+    },
+    {
+      "id": "drawer-before",
+      "public_path": "/assets/weekend-deep-clean/drawer-before.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Close-up of residue on an interior drawer surface",
+      "stage": "before",
+      "subject": "Interior detail"
+    },
+    {
+      "id": "shelf-dust-during",
+      "public_path": "/assets/weekend-deep-clean/shelf-dust-during.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Close-up of accumulated dust on a surface during the clean",
+      "stage": "during",
+      "subject": "Dust removal"
+    },
+    {
+      "id": "stair-finished",
+      "public_path": "/assets/weekend-deep-clean/stair-finished.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Finished staircase rail and adjacent floor",
+      "stage": "finished",
+      "subject": "Finished stair detail"
+    },
+    {
+      "id": "hallway-finished",
+      "public_path": "/assets/weekend-deep-clean/hallway-finished.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Finished hallway floor with a view toward a dining space",
+      "stage": "finished",
+      "subject": "Finished hallway"
+    },
+    {
+      "id": "trim-finished",
+      "public_path": "/assets/weekend-deep-clean/trim-finished.webp",
+      "width": 1152,
+      "height": 1536,
+      "alt": "Finished wall trim along a dark wood hallway floor",
+      "stage": "finished",
+      "subject": "Finished trim detail"
+    },
+    {
+      "id": "pet-hair-dining-before",
+      "public_path": "/photos/pet-hair-dining-before-web.webp",
+      "width": 1440,
+      "height": 960,
+      "alt": "Pet hair on dining chair upholstery and rug before cleaning",
+      "stage": "before",
+      "subject": "dining"
+    },
+    {
+      "id": "pet-hair-dining-after",
+      "public_path": "/photos/pet-hair-dining-after-web.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Dining table, cleaned upholstered chairs and rug after cleaning",
+      "stage": "after",
+      "subject": "dining"
+    },
+    {
+      "id": "shower-before",
+      "public_path": "/photos/shower-before-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Glass shower door and penny-tile floor before cleaning",
+      "stage": "before",
+      "subject": "shower"
+    },
+    {
+      "id": "shower-after",
+      "public_path": "/photos/shower-after-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Glass shower enclosure and tiled floor after cleaning",
+      "stage": "after",
+      "subject": "shower"
+    },
+    {
+      "id": "shower-floor-after",
+      "public_path": "/photos/shower-floor-after-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Clean penny-tile shower floor viewed from above",
+      "stage": "after detail",
+      "subject": "shower"
+    },
+    {
+      "id": "refrigerator-interior-before",
+      "public_path": "/photos/refrigerator-interior-before-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Empty refrigerator shelves and door bins with visible residue before cleaning",
+      "stage": "before",
+      "subject": "fridge"
+    },
+    {
+      "id": "refrigerator-interior-after",
+      "public_path": "/photos/refrigerator-interior-after-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Clean empty refrigerator and freezer shelves, drawers and door bins",
+      "stage": "after",
+      "subject": "fridge"
+    },
+    {
+      "id": "stainless-dishwasher-before",
+      "public_path": "/photos/stainless-dishwasher-before-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Stainless-steel dishwasher front with visible spots and drip marks",
+      "stage": "before",
+      "subject": "dishwasher"
+    },
+    {
+      "id": "stainless-dishwasher-after",
+      "public_path": "/photos/stainless-dishwasher-after-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Clean stainless-steel dishwasher front after exterior cleaning",
+      "stage": "after",
+      "subject": "dishwasher"
+    },
+    {
+      "id": "finished-living-dining",
+      "public_path": "/photos/finished-living-dining-web.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Tidy furnished living room and dining area with clean wood-tone floor",
+      "stage": "finished",
+      "subject": "regular"
+    },
+    {
+      "id": "vacant-living-room",
+      "public_path": "/photos/vacant-living-room-web.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Empty living room with clean wood-look floor, windows and balcony doors",
+      "stage": "finished",
+      "subject": "move"
+    },
+    {
+      "id": "vacant-carpeted-bedroom",
+      "public_path": "/photos/vacant-carpeted-bedroom-web.webp",
+      "width": 1440,
+      "height": 1080,
+      "alt": "Empty carpeted bedroom with visible vacuum lines",
+      "stage": "finished",
+      "subject": "move"
+    },
+    {
+      "id": "vacant-galley-kitchen",
+      "public_path": "/photos/vacant-galley-kitchen-web.webp",
+      "width": 1080,
+      "height": 1440,
+      "alt": "Empty galley kitchen with dark cabinets and clean wood-look floor",
+      "stage": "finished",
+      "subject": "move"
+    }
+  ]
+}

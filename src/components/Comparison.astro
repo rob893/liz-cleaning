@@ -1,0 +1,10 @@
+---
+import {pairs} from '../data/stories.json';
+import ClientPhoto from './ClientPhoto.astro';
+const {id}=Astro.props;
+const pair=pairs.find(p=>p.before===id)!;
+---
+<div class="evidence-pair">
+  <ClientPhoto id={pair.before} label="Before"/>
+  <ClientPhoto id={pair.after} label="After"/>
+</div>

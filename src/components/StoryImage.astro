@@ -1,0 +1,8 @@
+---
+import {photos} from '../data/stories.json';
+interface Props { id:string; priority?:boolean }
+const {id,priority=false}=Astro.props;
+const photo=photos.find(p=>p.id===id)!;
+---
+<img src={photo.public_path} alt={photo.alt} width={photo.width} height={photo.height}
+ loading={priority?'eager':'lazy'} fetchpriority={priority?'high':'auto'} />

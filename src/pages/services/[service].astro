@@ -1,5 +1,6 @@
 ---
 import Review from '../../layouts/Review.astro';
+import '../../styles/stories.css';
 import ClientPhoto from '../../components/ClientPhoto.astro';
 import Results from '../../components/Results.astro';
 import ServiceHero from '../../components/ServiceHero.astro';
@@ -30,9 +31,9 @@ const closing=regular?'Find a cleaning routine that works for you.':moving?'Get 
 {regular?<p>Tell us how often you’d like a visit, which rooms come first and any special instructions. For agreed linen changes, please leave fresh sheets out.</p>:<p>Share your access arrangements, property size and move date. Tell us if any rooms will still have furniture or boxes.</p>}
 <h3>Add-ons &amp; questions</h3>
 {regular?<p>Need more time for buildup or appliance interiors? Ask about those separately when we discuss your quote.</p>:<p>Refrigerator and oven interiors, inside cabinets and other extras are quoted separately. Let us know which you’d like included.</p>}
-<a href="/our-work/">See our work →</a></div>
-<div class:list={["rooms",{single:regular}]}>{rooms.map(id=><ClientPhoto id={id}/>)}</div></div></section>}
-{moving && <Results ids={['fridge']}/>}
+<a href={regular?"/our-work/#finished-homes":"/our-work/#finished-vacant-spaces"}>{regular?"See finished homes":"See finished vacant spaces"} →</a></div>
+<div class:list={["rooms",{single:regular}]}>{rooms.map(id=><ClientPhoto id={id} label="Finished"/>)}</div></div></section>}
+{moving && <Results/>}
 {rental && <>
 <section class="wrap block"><h2>Between stays.</h2><p>Tell us your checkout and check-in windows, linen setup and property checklist so we can agree on the turnover scope.</p>
 <div class="cols"><div><h3>Guest-ready spaces</h3>We’ll go through the kitchen, bathroom, living and sleeping areas on your checklist and agree on priorities.</div>

@@ -1,41 +1,18 @@
 ---
-import assets from '../data/r4.json';
-import gallery from '../data/gallery.json';
-import ClientPhoto from './ClientPhoto.astro';
-const {mode='full'}=Astro.props;
-const full=mode==='full';
-const home=mode==='home';
-const pairs=assets.filter(a=>a.role==='comparison' && a.stage==='before').slice(0,full?6:home?1:2).map(before=>({
-  title:before.group, before:before.id, after:assets.find(a=>a.group===before.group && a.stage==='after')!.id, wide:before.width>before.height
-}));
-if(home){
- const fridge=gallery.comparisons.find(p=>p.id==='fridge')!;
- pairs.push({title:'Inside the refrigerator',before:fridge.before,after:fridge.after,wide:false});
-}
-const details=assets.filter(a=>a.role==='detail' && (full || ['baseboards-before','vent-before','column-trim-before','shelf-dust-during'].includes(a.id)));
-const subjects:Record<string,string>={'stair-finished':'Stair detail','hallway-finished':'Hallway','trim-finished':'Trim'};
-const DetailContainer=full?'details':'div';
+import StoryTile from './StoryTile.astro';
+import Comparison from './Comparison.astro';
+import '../styles/stories.css';
+const home=Astro.props.mode==='home';
 ---
-<div class="wrap case">
-  {full && <div class="lead" id="transformation">
-    <h2>Beyond the Surface: A Deep Cleaning Transformation</h2>
-    <p>This deep clean went beyond the surfaces you see every day. The kitchen, bathroom, sitting room and living areas needed attention to flooring, trim, dust, pet hair and buildup. Take a closer look at the details and the finished spaces.</p>
-  </div>}
-  <div class:list={['pairs',{'mixed':home}]}>
-    {pairs.map((pair,i)=><section>
-      <h3>{home && <span>{i===0?'Featured deep clean':'Another transformation'} — </span>}{pair.title}</h3>
-      <div class:list={['comparison',{wide:pair.wide}]}>
-        <ClientPhoto id={pair.before} label="Before"/>
-        <ClientPhoto id={pair.after} label="After"/>
-      </div>
-    </section>)}
+<div class="wrap story-feature">
+  <StoryTile/>
+  <div>
+    <h3>{home?'Inside the refrigerator':'Bathroom refresh'}</h3>
+    <Comparison id={home?'refrigerator-interior-before':'bathroom-before'}/>
+    <p>{home?'A separate project, shown from two angles.':'Two views of the same half bath.'}</p>
   </div>
-  {mode!=='home' && <section class="closer">
-    <h3>A closer look at the details</h3>
-    <DetailContainer>
-      {full && <summary>View all 9 detail photos</summary>}
-      <div class="detail-grid">{details.map(d=><ClientPhoto id={d.id} label={d.stage[0].toUpperCase()+d.stage.slice(1)+' · '+(subjects[d.id]??d.group)}/>)}</div>
-    </DetailContainer>
-  </section>}
-  {!full && <a class="more" href="/our-work/#transformation">See the full weekend transformation →</a>}
+</div>
+<div class="wrap story-links">
+  <a href="/our-work/">See our work</a>
+  {!home && <a href="/our-work/#detail-transformations">Explore the details</a>}
 </div>
